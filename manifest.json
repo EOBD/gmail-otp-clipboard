@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail OTP to Clipboard",
+  "version": "1.3.0",
+  "description": "Copies one-time codes to the clipboard as they show up in an open Gmail tab.",
+  "minimum_chrome_version": "116",
+  "permissions": ["clipboardWrite", "notifications", "offscreen", "storage"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/mail/*"],
+      "js": ["detect.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "128": "icon.png" }
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gmail OTP to Clipboard: detection tests</title>
+<!-- Open this file in a browser; it shows which sample messages pass. -->
+<pre id="out">running...</pre>
+<script src="../detect.js"></script>
+<script src="cases.js"></script>
+<script>
+  const failed = CASES.map(([text, want]) => ({ text, want, got: findCode(text) }))
+    .filter(({ want, got }) => got !== want);
+  document.getElementById("out").textContent =
+    `${CASES.length - failed.length} passed, ${failed.length} failed\n\n` +
+    failed.map((f) => `want ${f.want}, got ${f.got}: ${f.text.slice(0, 90)}`).join("\n");
+  document.title = failed.length ? "FAILED" : "passed";
+</script>
